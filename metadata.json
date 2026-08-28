@@ -1,0 +1,6 @@
+{
+  "name": "Student Behavior - ระบบดูแลคะแนนความประพฤตินักเรียน",
+  "description": "ระบบจัดการและบันทึกคะแนนความประพฤตินักเรียน พร้อมแดชบอร์ด รายงาน ประวัติไทม์ไลน์ และระบบแจ้งเตือนครูประจำชั้น",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
