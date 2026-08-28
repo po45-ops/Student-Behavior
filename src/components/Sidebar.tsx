@@ -35,25 +35,25 @@ export const Sidebar: React.FC = () => {
   return (
     <aside
       id="main-sidebar"
-      className="hidden md:flex flex-col w-64 bg-white border-r border-slate-200 min-h-screen shrink-0 select-none"
+      className="hidden md:flex flex-col w-64 bg-[#111827] border-r border-gray-800 min-h-screen shrink-0 select-none text-gray-300"
     >
       {/* Brand Header */}
-      <div className="p-5 border-b border-slate-100 flex items-center gap-3">
-        <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
-          <GraduationCap className="w-6 h-6" />
+      <div className="p-5 border-b border-gray-800 flex items-center gap-3">
+        <div className="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold shadow-xs">
+          <GraduationCap className="w-5 h-5" />
         </div>
         <div>
-          <h1 className="font-bold text-lg text-slate-800 leading-tight tracking-tight">
+          <h1 className="font-bold text-sm text-white tracking-wide leading-tight">
             Student Behavior
           </h1>
-          <p className="text-xs text-slate-500 font-medium mt-0.5">
-            ระบบคะแนนความประพฤติ
+          <p className="text-[10px] text-gray-400 uppercase tracking-widest mt-0.5">
+            ระบบดูแลความประพฤติ
           </p>
         </div>
       </div>
 
       {/* Navigation Links */}
-      <div className="flex-1 py-4 px-3 space-y-1.5 overflow-y-auto">
+      <div className="flex-1 py-3 px-2 space-y-1 overflow-y-auto">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -68,19 +68,19 @@ export const Sidebar: React.FC = () => {
                   setActiveTab(item.id);
                 }
               }}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 ${
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm transition-all duration-150 cursor-pointer ${
                 isActive
-                  ? 'bg-blue-50 text-blue-600 shadow-xs font-semibold'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  ? 'bg-blue-600/15 text-blue-400 border-l-4 border-blue-500 font-semibold'
+                  : 'text-gray-400 hover:bg-gray-800/80 hover:text-gray-200 border-l-4 border-transparent font-medium'
               }`}
             >
               <div className="flex items-center gap-3">
-                <Icon className={`w-5 h-5 ${isActive ? 'text-blue-600' : 'text-slate-400'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-blue-400' : 'text-gray-400'}`} />
                 <span>{item.label}</span>
               </div>
 
               {item.id === 'alerts' && unreadAlertsCount > 0 && (
-                <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold text-white bg-rose-500 rounded-full shadow-xs">
+                <span className="inline-flex items-center justify-center min-w-[18px] h-4.5 px-1.5 text-[10px] font-bold text-white bg-red-500 rounded-full shadow-xs">
                   {unreadAlertsCount}
                 </span>
               )}
@@ -90,32 +90,32 @@ export const Sidebar: React.FC = () => {
       </div>
 
       {/* Teacher Profile & Switcher */}
-      <div className="p-3 border-t border-slate-100 bg-slate-50/70">
+      <div className="p-3 border-t border-gray-800 bg-gray-900/90">
         <div
           id="teacher-profile-card"
           onClick={() => setIsLoginModalOpen(true)}
-          className="group flex items-center gap-3 p-2 rounded-xl bg-white border border-slate-200/80 hover:border-blue-300 hover:shadow-xs transition-all cursor-pointer"
+          className="group flex items-center gap-3 p-2.5 rounded-lg bg-gray-800/70 border border-gray-700/60 hover:border-gray-600 hover:bg-gray-800 transition-all cursor-pointer"
         >
           <img
             src={currentTeacher.avatar}
             alt={currentTeacher.name}
-            className="w-10 h-10 rounded-full object-cover border border-slate-200"
+            className="w-9 h-9 rounded-full object-cover border border-gray-700"
           />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-slate-800 truncate group-hover:text-blue-600">
+            <p className="text-xs font-semibold text-white truncate group-hover:text-blue-400 transition-colors">
               {currentTeacher.name}
             </p>
-            <p className="text-xs text-slate-500 truncate">
+            <p className="text-[11px] text-gray-400 truncate">
               {currentTeacher.role}
             </p>
           </div>
-          <UserCheck className="w-4 h-4 text-slate-400 group-hover:text-blue-500 shrink-0" />
+          <UserCheck className="w-3.5 h-3.5 text-gray-400 group-hover:text-blue-400 shrink-0" />
         </div>
 
         <button
           id="switch-account-btn"
           onClick={() => setIsLoginModalOpen(true)}
-          className="mt-2 w-full flex items-center justify-center gap-2 py-1.5 px-3 text-xs font-medium text-slate-600 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors"
+          className="mt-2 w-full flex items-center justify-center gap-1.5 py-1.5 px-2 text-xs font-medium text-gray-400 hover:text-gray-200 hover:bg-gray-800 rounded-lg transition-colors cursor-pointer"
         >
           <LogOut className="w-3.5 h-3.5" />
           <span>สลับบัญชีผู้ใช้ / ออกจากระบบ</span>

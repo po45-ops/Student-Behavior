@@ -42,18 +42,23 @@ const AppContent: React.FC = () => {
       {/* Mobile Drawer Sidebar */}
       {isMobileSidebarOpen && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 z-50 bg-gray-900/60 backdrop-blur-xs md:hidden"
           onClick={() => setIsMobileSidebarOpen(false)}
         >
           <div
-            className="w-72 bg-white h-full shadow-2xl flex flex-col"
+            className="w-72 bg-[#111827] text-gray-200 h-full shadow-2xl flex flex-col border-r border-gray-800"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 border-b border-slate-100 flex items-center justify-between">
-              <span className="font-bold text-slate-800">เมนูหลัก</span>
+            <div className="p-5 border-b border-gray-800 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold">
+                  SB
+                </div>
+                <span className="font-bold text-white text-sm">เมนูระบบ</span>
+              </div>
               <button
                 onClick={() => setIsMobileSidebarOpen(false)}
-                className="text-slate-400 p-1"
+                className="text-gray-400 hover:text-white p-1"
               >
                 ✕
               </button>
@@ -72,10 +77,10 @@ const AppContent: React.FC = () => {
                     setActiveTab(item.id as any);
                     setIsMobileSidebarOpen(false);
                   }}
-                  className={`w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
+                  className={`w-full text-left px-4 py-3 rounded-lg text-sm transition-colors ${
                     activeTab === item.id
-                      ? 'bg-blue-50 text-blue-600 font-bold'
-                      : 'text-slate-700 hover:bg-slate-50'
+                      ? 'bg-blue-600/20 text-blue-400 font-semibold border-l-4 border-blue-500'
+                      : 'text-gray-400 hover:bg-gray-800 hover:text-gray-200'
                   }`}
                 >
                   {item.label}
@@ -87,7 +92,7 @@ const AppContent: React.FC = () => {
       )}
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-screen">
+      <div className="flex-1 flex flex-col min-w-0 min-h-screen bg-[#F3F4F6]">
         <TopHeader onMobileMenuToggle={() => setIsMobileSidebarOpen(true)} />
 
         <main className="flex-1 p-4 md:p-6 lg:p-8 max-w-7xl w-full mx-auto pb-24 md:pb-12">

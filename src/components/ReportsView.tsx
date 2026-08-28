@@ -83,15 +83,15 @@ export const ReportsView: React.FC = () => {
   };
 
   return (
-    <div id="reports-view" className="space-y-5 max-w-7xl mx-auto pb-12">
+    <div id="reports-view" className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Header & Export controls */}
-      <div className="no-print bg-white p-4 md:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="no-print bg-white p-5 rounded-xl border border-gray-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
             <BarChart3 className="w-5 h-5 text-blue-600" />
             <span>รายงานสรุปคะแนนความประพฤติ</span>
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-gray-500 mt-0.5">
             วิเคราะห์ข้อมูลคะแนนรายห้อง รายบุคคล และออกเอกสารรายงาน
           </p>
         </div>
@@ -100,31 +100,31 @@ export const ReportsView: React.FC = () => {
           <button
             id="export-csv-btn"
             onClick={handleExportCSV}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs md:text-sm font-semibold rounded-xl border border-emerald-200 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-gray-50 text-gray-700 text-xs md:text-sm font-medium rounded-lg border border-gray-300 shadow-xs transition-colors cursor-pointer"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4 h-4 text-emerald-600" />
             <span>Export Excel (CSV)</span>
           </button>
 
           <button
             id="print-report-btn"
             onClick={handlePrint}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs md:text-sm font-semibold rounded-xl border border-slate-200 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-gray-50 text-gray-700 text-xs md:text-sm font-medium rounded-lg border border-gray-300 shadow-xs transition-colors cursor-pointer"
           >
-            <Printer className="w-4 h-4" />
+            <Printer className="w-4 h-4 text-gray-500" />
             <span>พิมพ์ / PDF</span>
           </button>
         </div>
       </div>
 
       {/* Report Type Tabs */}
-      <div className="no-print grid grid-cols-3 p-1 bg-slate-100 rounded-2xl">
+      <div className="no-print grid grid-cols-3 p-1 bg-gray-100 rounded-xl">
         <button
           onClick={() => setReportTab('room')}
-          className={`py-2 text-xs md:text-sm font-bold rounded-xl transition-all cursor-pointer ${
+          className={`py-2 text-xs md:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
             reportTab === 'room'
-              ? 'bg-blue-600 text-white shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white text-gray-900 shadow-xs font-bold'
+              : 'text-gray-600 hover:text-gray-900'
           }`}
         >
           รายห้อง
@@ -132,10 +132,10 @@ export const ReportsView: React.FC = () => {
 
         <button
           onClick={() => setReportTab('individual')}
-          className={`py-2 text-xs md:text-sm font-bold rounded-xl transition-all cursor-pointer ${
+          className={`py-2 text-xs md:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
             reportTab === 'individual'
-              ? 'bg-blue-600 text-white shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white text-gray-900 shadow-xs font-bold'
+              : 'text-gray-600 hover:text-gray-900'
           }`}
         >
           รายบุคคล
@@ -143,10 +143,10 @@ export const ReportsView: React.FC = () => {
 
         <button
           onClick={() => setReportTab('rankings')}
-          className={`py-2 text-xs md:text-sm font-bold rounded-xl transition-all cursor-pointer ${
+          className={`py-2 text-xs md:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
             reportTab === 'rankings'
-              ? 'bg-blue-600 text-white shadow-xs'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white text-gray-900 shadow-xs font-bold'
+              : 'text-gray-600 hover:text-gray-900'
           }`}
         >
           อันดับนักเรียน
@@ -154,14 +154,14 @@ export const ReportsView: React.FC = () => {
       </div>
 
       {/* Filter Selector Bar */}
-      <div className="no-print bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+      <div className="no-print bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">ชั้นเรียน</label>
+            <label className="block text-xs font-semibold text-gray-700 mb-1">ชั้นเรียน</label>
             <select
               value={selectedGrade}
               onChange={(e) => setSelectedGrade(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full bg-gray-50 border border-gray-200 text-gray-800 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="ป.6">ชั้น ป.6</option>
               <option value="ป.5">ชั้น ป.5</option>
@@ -173,11 +173,11 @@ export const ReportsView: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">ห้อง</label>
+            <label className="block text-xs font-semibold text-gray-700 mb-1">ห้อง</label>
             <select
               value={selectedRoom}
               onChange={(e) => setSelectedRoom(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full bg-gray-50 border border-gray-200 text-gray-800 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="1">ห้อง 1</option>
               <option value="2">ห้อง 2</option>
@@ -186,11 +186,11 @@ export const ReportsView: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">ประจำเดือน</label>
+            <label className="block text-xs font-semibold text-gray-700 mb-1">ประจำเดือน</label>
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full bg-gray-50 border border-gray-200 text-gray-800 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               {THAI_MONTHS_FULL.map((m) => (
                 <option key={m} value={m}>เดือน{m}</option>
@@ -202,20 +202,20 @@ export const ReportsView: React.FC = () => {
 
       {/* Main Report View: รายห้อง (Room View) */}
       {reportTab === 'room' && (
-        <div className="space-y-4">
+        <div className="space-y-5">
           {/* Room Summary Header Box with Donut Chart */}
-          <div className="bg-white p-5 md:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-xs">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
               {/* Left Score Stat */}
-              <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0">
-                <span className="text-xs md:text-sm font-semibold text-slate-500">
+              <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-gray-200 pb-4 md:pb-0">
+                <span className="text-xs md:text-sm font-semibold text-gray-500">
                   คะแนนเฉลี่ยห้อง {selectedGrade}/{selectedRoom}
                 </span>
                 <div className="flex items-baseline gap-2 mt-2">
-                  <span className="text-4xl md:text-5xl font-extrabold text-blue-600 tracking-tight">
+                  <span className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight">
                     {roomAvgScore}
                   </span>
-                  <span className="text-sm font-medium text-slate-400">คะแนน</span>
+                  <span className="text-sm font-medium text-gray-400">คะแนน</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-xs text-emerald-600 font-semibold mt-2">
                   <TrendingUp className="w-4 h-4" />
@@ -230,7 +230,7 @@ export const ReportsView: React.FC = () => {
                   <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
                     {/* Background circle */}
                     <path
-                      className="text-slate-100"
+                      className="text-gray-100"
                       strokeWidth="4"
                       stroke="currentColor"
                       fill="none"
@@ -238,7 +238,7 @@ export const ReportsView: React.FC = () => {
                     />
                     {/* Excellent Arc */}
                     <path
-                      className="text-blue-500"
+                      className="text-blue-600"
                       strokeDasharray="60, 100"
                       strokeWidth="4"
                       stroke="currentColor"
@@ -267,7 +267,7 @@ export const ReportsView: React.FC = () => {
                     />
                     {/* Critical Arc */}
                     <path
-                      className="text-rose-500"
+                      className="text-red-500"
                       strokeDasharray="5, 100"
                       strokeDashoffset="-95"
                       strokeWidth="4"
@@ -277,28 +277,28 @@ export const ReportsView: React.FC = () => {
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-xs font-bold text-slate-700">{roomStudents.length}</span>
-                    <span className="text-[9px] text-slate-400">คน</span>
+                    <span className="text-xs font-bold text-gray-800">{roomStudents.length}</span>
+                    <span className="text-[9px] text-gray-400">คน</span>
                   </div>
                 </div>
 
                 {/* Legend list */}
                 <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-xs font-medium">
                   <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-blue-500" />
-                    <span className="text-slate-700">ดีมาก: <b className="text-slate-900">{distribution.excellent || 20}</b></span>
+                    <span className="w-3 h-3 rounded-full bg-blue-600" />
+                    <span className="text-gray-700">ดีมาก: <b className="text-gray-900">{distribution.excellent || 20}</b></span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 rounded-full bg-emerald-500" />
-                    <span className="text-slate-700">ดี: <b className="text-slate-900">{distribution.good || 15}</b></span>
+                    <span className="text-gray-700">ดี: <b className="text-gray-900">{distribution.good || 15}</b></span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 rounded-full bg-amber-500" />
-                    <span className="text-slate-700">พอใช้: <b className="text-slate-900">{distribution.fair || 5}</b></span>
+                    <span className="text-gray-700">พอใช้: <b className="text-gray-900">{distribution.fair || 5}</b></span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-rose-500" />
-                    <span className="text-slate-700">ต้องปรับปรุง: <b className="text-slate-900">{distribution.critical || 2}</b></span>
+                    <span className="w-3 h-3 rounded-full bg-red-500" />
+                    <span className="text-gray-700">ต้องปรับปรุง: <b className="text-gray-900">{distribution.critical || 2}</b></span>
                   </div>
                 </div>
               </div>
@@ -306,44 +306,44 @@ export const ReportsView: React.FC = () => {
           </div>
 
           {/* Individual Bar List in Room */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
-            <h4 className="font-bold text-base text-slate-800 pb-3 border-b border-slate-100 flex items-center justify-between">
+          <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-xs space-y-4">
+            <h4 className="font-bold text-base text-gray-900 pb-3 border-b border-gray-100 flex items-center justify-between">
               <span>คะแนนรายคน (ห้อง {selectedGrade}/{selectedRoom})</span>
-              <span className="text-xs font-normal text-slate-400">{roomStudents.length} คน</span>
+              <span className="text-xs font-normal text-gray-400">{roomStudents.length} คน</span>
             </h4>
 
-            <div className="space-y-3">
+            <div className="space-y-2">
               {roomStudents.length > 0 ? (
                 roomStudents.map((student) => {
                   const levelInfo = getBehaviorLevel(student.score);
                   const barColor =
                     student.score >= 80 ? 'bg-blue-600' :
                     student.score >= 70 ? 'bg-emerald-500' :
-                    student.score >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+                    student.score >= 50 ? 'bg-amber-500' : 'bg-red-500';
 
                   return (
                     <div
                       key={student.id}
                       onClick={() => openProfileModal(student)}
-                      className="p-2.5 rounded-xl hover:bg-slate-50 transition-all cursor-pointer group"
+                      className="p-2.5 rounded-lg hover:bg-gray-50 transition-all cursor-pointer group"
                     >
                       <div className="flex items-center justify-between text-xs md:text-sm font-semibold mb-1.5">
                         <div className="flex items-center gap-2">
-                          <span className="text-slate-400 w-5">{student.number}.</span>
-                          <span className="text-slate-800 group-hover:text-blue-600 transition-colors">
+                          <span className="text-gray-400 w-5 font-mono">{student.number}.</span>
+                          <span className="text-gray-800 group-hover:text-blue-600 transition-colors">
                             {student.name}
                           </span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-slate-800">{student.score}</span>
-                          <span className={`px-2 py-0.5 rounded-full text-[11px] ${levelInfo.badgeClass}`}>
+                          <span className="font-bold text-gray-900 font-mono">{student.score}</span>
+                          <span className={`px-2 py-0.5 rounded-md text-[11px] font-medium ${levelInfo.badgeClass}`}>
                             {levelInfo.level}
                           </span>
                         </div>
                       </div>
 
                       {/* Progress bar */}
-                      <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                      <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
                         <div
                           className={`h-full ${barColor} transition-all duration-500 rounded-full`}
                           style={{ width: `${Math.min(100, Math.max(5, student.score))}%` }}
@@ -353,7 +353,7 @@ export const ReportsView: React.FC = () => {
                   );
                 })
               ) : (
-                <p className="text-center text-slate-400 text-sm py-6">
+                <p className="text-center text-gray-400 text-sm py-6">
                   ไม่พบข้อมูลนักเรียนในห้องที่เลือก
                 </p>
               )}
@@ -364,13 +364,13 @@ export const ReportsView: React.FC = () => {
 
       {/* Report Tab: อันดับนักเรียน (Rankings) */}
       {reportTab === 'rankings' && (
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs divide-y divide-slate-100 overflow-hidden">
-          <div className="p-4 bg-slate-50/50 flex items-center justify-between">
-            <h4 className="font-bold text-sm text-slate-800 flex items-center gap-2">
+        <div className="bg-white rounded-xl border border-gray-200 shadow-xs divide-y divide-gray-200 overflow-hidden">
+          <div className="p-4 bg-gray-50/70 flex items-center justify-between border-b border-gray-200">
+            <h4 className="font-bold text-sm text-gray-900 flex items-center gap-2">
               <Award className="w-4 h-4 text-amber-500" />
               <span>อันดับคะแนนความประพฤติทั้งโรงเรียน</span>
             </h4>
-            <span className="text-xs text-slate-500">{rankedStudents.length} คน</span>
+            <span className="text-xs text-gray-500">{rankedStudents.length} คน</span>
           </div>
 
           {rankedStudents.map((student, idx) => {
@@ -379,13 +379,13 @@ export const ReportsView: React.FC = () => {
               <div
                 key={student.id}
                 onClick={() => openProfileModal(student)}
-                className="p-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors cursor-pointer"
+                className="p-3.5 flex items-center justify-between gap-3 hover:bg-gray-50 transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                  <span className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
                     idx === 0 ? 'bg-amber-100 text-amber-800' :
-                    idx === 1 ? 'bg-slate-200 text-slate-700' :
-                    idx === 2 ? 'bg-amber-50 text-amber-900' : 'bg-slate-100 text-slate-600'
+                    idx === 1 ? 'bg-gray-200 text-gray-700' :
+                    idx === 2 ? 'bg-amber-50 text-amber-900' : 'bg-gray-100 text-gray-600'
                   }`}>
                     {idx + 1}
                   </span>
@@ -393,14 +393,14 @@ export const ReportsView: React.FC = () => {
                   <img
                     src={student.avatarUrl}
                     alt={student.name}
-                    className="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0"
+                    className="w-10 h-10 rounded-full object-cover border border-gray-200 shrink-0"
                   />
 
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-800 truncate">
+                    <p className="text-sm font-semibold text-gray-900 truncate">
                       {student.name}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-gray-500">
                       {student.grade}/{student.room} (เลขที่ {student.number})
                     </p>
                   </div>
@@ -408,10 +408,10 @@ export const ReportsView: React.FC = () => {
 
                 <div className="flex items-center gap-2">
                   <div className="text-right">
-                    <span className="text-base font-bold text-slate-800">{student.score}</span>
-                    <span className="text-xs text-slate-400 ml-1">คะแนน</span>
+                    <span className="text-base font-bold text-gray-900 font-mono">{student.score}</span>
+                    <span className="text-xs text-gray-400 ml-1">คะแนน</span>
                   </div>
-                  <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${levelInfo.badgeClass}`}>
+                  <span className={`px-2.5 py-0.5 rounded-md text-xs font-medium ${levelInfo.badgeClass}`}>
                     {levelInfo.level}
                   </span>
                 </div>
@@ -423,17 +423,17 @@ export const ReportsView: React.FC = () => {
 
       {/* Report Tab: รายบุคคล (Individual Logs Table) */}
       {reportTab === 'individual' && (
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-          <div className="p-4 bg-slate-50/50 flex items-center justify-between border-b border-slate-100">
-            <h4 className="font-bold text-sm text-slate-800">
+        <div className="bg-white rounded-xl border border-gray-200 shadow-xs overflow-hidden">
+          <div className="p-4 bg-gray-50/70 flex items-center justify-between border-b border-gray-200">
+            <h4 className="font-bold text-sm text-gray-900">
               ประวัติการบันทึกคะแนนความประพฤติล่าสุด
             </h4>
-            <span className="text-xs text-slate-500">{behaviorLogs.length} รายการ</span>
+            <span className="text-xs text-gray-500">{behaviorLogs.length} รายการ</span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs md:text-sm">
-              <thead className="bg-slate-50 text-slate-500 font-semibold border-b border-slate-200/60">
+              <thead className="bg-gray-50 text-gray-500 font-semibold border-b border-gray-200">
                 <tr>
                   <th className="py-3 px-4">วันที่ / เวลา</th>
                   <th className="py-3 px-4">นักเรียน</th>
@@ -443,31 +443,31 @@ export const ReportsView: React.FC = () => {
                   <th className="py-3 px-4">ผู้บันทึก</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-gray-100">
                 {behaviorLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-slate-50/80">
-                    <td className="py-3 px-4 text-slate-500 whitespace-nowrap">
+                  <tr key={log.id} className="hover:bg-gray-50/80">
+                    <td className="py-3 px-4 text-gray-500 whitespace-nowrap font-mono">
                       {log.date} {log.time}
                     </td>
-                    <td className="py-3 px-4 font-semibold text-slate-800 whitespace-nowrap">
+                    <td className="py-3 px-4 font-semibold text-gray-900 whitespace-nowrap">
                       {log.studentName}
                     </td>
-                    <td className="py-3 px-4 text-slate-500 whitespace-nowrap">
+                    <td className="py-3 px-4 text-gray-500 whitespace-nowrap">
                       {log.grade}/{log.room}
                     </td>
-                    <td className="py-3 px-4 text-slate-700">
+                    <td className="py-3 px-4 text-gray-700">
                       {log.note || log.behaviorTitle}
                     </td>
                     <td className="py-3 px-4 text-center whitespace-nowrap">
-                      <span className={`font-bold px-2 py-0.5 rounded-full text-xs ${
+                      <span className={`font-bold px-2 py-0.5 rounded-md text-xs ${
                         log.points > 0
                           ? 'bg-emerald-100 text-emerald-700'
-                          : 'bg-rose-100 text-rose-700'
+                          : 'bg-red-100 text-red-700'
                       }`}>
                         {log.points > 0 ? `+${log.points}` : log.points}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-slate-500 whitespace-nowrap">
+                    <td className="py-3 px-4 text-gray-500 whitespace-nowrap">
                       {log.recordedBy}
                     </td>
                   </tr>
